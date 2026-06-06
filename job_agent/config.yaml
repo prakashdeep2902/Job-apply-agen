@@ -1,0 +1,71 @@
+# ==========================================================
+# Auto Job Applying Agent — Config File
+# Edit your details below. Save the file. Run `python main.py`.
+# ==========================================================
+
+# --- Personal info (used to autofill basic fields) ---
+personal:
+  full_name: "Your Name"
+  email: "you@example.com"
+  phone: "+91-9999999999"
+  current_location: "Bangalore, India"
+  linkedin_url: "https://linkedin.com/in/yourprofile"
+  github_url: "https://github.com/yourhandle"
+  portfolio_url: ""
+
+# --- Job search filters (applied on each platform) ---
+search:
+  job_titles:
+    - "Full Stack Developer"
+    - "Software Engineer"
+    - "Python Developer"
+  locations:
+    - "Bangalore"
+    - "Remote"
+  experience_level: "3-5 years"     # Fresher | 1-3 years | 3-5 years | 5-10 years
+  job_type: "Full-time"             # Full-time | Part-time | Contract | Internship
+  remote_only: false
+  date_posted: "Past Week"          # Past 24 hours | Past Week | Past Month | Any
+
+# --- Per-platform settings ---
+platforms:
+  linkedin:
+    enabled: true
+    max_applications: 15
+    easy_apply_only: true           # only "Easy Apply" jobs (no external redirects)
+  naukri:
+    enabled: true
+    max_applications: 15
+  wellfound:
+    enabled: true
+    max_applications: 10
+
+# --- Resume file (drop your PDF into the resume/ folder) ---
+resume:
+  file_path: "resume/my_resume.pdf"
+
+# --- AI profile summary (used to auto-answer custom questions) ---
+# Write a natural paragraph about you. The AI uses this to answer any
+# free-form question on application forms (e.g. "Why this role?",
+# "Years of Python experience?", "Current CTC?", "Notice period?").
+ai_profile_summary: |
+  Full stack developer currently working at a product company.
+  3+ years of experience with React and Node.js.
+  5 years of experience with Python (Django, FastAPI).
+  Current CTC: 10 LPA. Expected CTC: 16 LPA. Notice period: 30 days.
+  Open to remote and Bangalore-based roles. Comfortable with PostgreSQL,
+  MongoDB, AWS, Docker. Looking for senior full-stack or backend roles
+  with modern tech stack and good engineering culture.
+
+# --- Behavior settings ---
+behavior:
+  headless: false                    # keep false so you can watch & intervene
+  slow_mo_ms: 800                    # delay between actions (human-like)
+  min_delay_between_jobs_sec: 5
+  max_delay_between_jobs_sec: 12
+  skip_if_question_unanswerable: true   # skip job if AI is unsure of any answer
+  dry_run: false                     # true = preview, do NOT click final Submit
+
+# --- OpenAI model ---
+openai:
+  model: "gpt-4o-mini"               # gpt-4o-mini (cheap) | gpt-4o | gpt-4.1
